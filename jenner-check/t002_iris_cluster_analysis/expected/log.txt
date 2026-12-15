@@ -1,0 +1,86 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample of Iris.csv rows (substituted for the FILENAME + PROC IMPORT of the local CSV) */
+5          data work.IRIS;
+6          	input Id SepalLengthCm SepalWidthCm PetalLengthCm PetalWidthCm Species :$20.;
+7          	datalines;
+38         ;
+39         run;
+
+NOTE: The data set WORK.IRIS has 30 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         /* Checking the contents of the datasets */
+42         proc means
+43         	data=work.iris N Nmiss mean median max min;
+44         	var sepallengthcm--petalwidthcm;
+45         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         /* Perfoming Cluster Analysis */
+48         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+49         proc cluster
+50         	data = work.iris
+51         	method = centroid ccc
+52         	print=15
+53         	outtree=Work.IRIS;
+54         	var sepallengthcm--petalwidthcm;
+55         run;
+NOTE: PROC CLUSTER: 4 variables clustered using Centroid method
+NOTE: PROCEDURE CLUSTER used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.24 seconds
+      
+
+56         ods graphics off;
+NOTE: ODS Graphics is OFF.
+57
+58         /* Retaining 3 clusters */
+59         proc tree noprint ncl=3
+60         	out=Work.IRIS;
+61         	copy sepallengthcm--petalwidthcm;
+62         run;
+NOTE: PROCEDURE TREE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         /* To create a Scatterplot */
+65         proc candisc
+66         	out = work.IRIS;
+67         	class cluster;
+68         	var petalwidthcm: sepallengthcm:;
+69         run;
+NOTE: The data set WORK.IRIS has 30 observations and 9 variables.
+NOTE: PROCEDURE CANDISC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         proc sgplot
+72         	data = Work.IRIS;
+73         	title "Cluster Analysis for IRIS datasets";
+74         	scatter y = can2 x = can1 / group = cluster
+75         	transparency=0.1;
+76         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+77
+78

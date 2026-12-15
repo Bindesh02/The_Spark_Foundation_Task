@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-15T05:59:21.435497Z",
+  "_captured_run_id": "r_b9ab589b0d27414b8847b9eb3cf8da9a",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.IRIS has 30 observations and 6 variables.",
+    "NOTE: PROCEDURE MEANS used (Total process time):",
+    "NOTE: PROCEDURE CLUSTER used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

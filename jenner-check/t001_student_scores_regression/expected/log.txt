@@ -1,0 +1,159 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample of the Hours/Scores data (substituted for the PROC HTTP download + PROC IMPORT) */
+5          data work.student_scores;
+6          	input Hours Scores;
+7          	datalines;
+33         ;
+34         run;
+
+NOTE: The data set WORK.STUDENT_SCORES has 25 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36         /*Table created using proc sql  */
+37         PROC SQL;
+38         	CREATE TABLE WORK.student_scores AS
+39         	SELECT Hours , Scores
+40         	FROM
+41         		WORK.student_scores;
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.STUDENT_SCORES created, with 25 rows and 2 columns.
+42         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+43
+44         PROC PRINT DATA=WORK.student_scores;
+45         RUN;
+
+NOTE: There were 25 observations read from the data set WORK.STUDENT_SCORES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         /*Scetter plot Diagram using proc sgplot */
+48         proc sgplot
+49         	data=WORK.student_scores;
+50         	title "Hours vs Percentage";
+51         	scatter x=Hours y=scores;
+52         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.14 seconds
+      
+
+53
+54         /* Regrasion line in scatterplot */
+55         proc sgplot data=WORK.student_scores;
+56         	title "Hours vs Percentage";
+57         	scatter x=Hours y=scores;
+58         	reg x=Hours y=scores / lineattrs=(color=green thickness=2);
+59         run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+60
+61         /*--Scatter Plot Matrix--*/
+62
+63         title 'Study Profile';
+64         proc sgscatter
+65         	data=work.student_scores;
+66           	matrix scores Hours  /
+67             transparency=0.1 markerattrs=graphdata3(symbol=circlefilled);
+68           run;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+69
+70         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+71
+72         proc reg data=work.student_scores;
+73         	MODEL scores=Hours / p;
+74         	run;
+75
+76         ods graphics off;
+77
+78         ods noproctitle;
+79         ods graphics / imagemap=on;
+80
+81         proc glmselect
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: ODS Graphics is OFF.
+NOTE: ODS Graphics is ON (format=SVG).
+82         	data=WORK.STUDENT_SCORES;
+83         	model Scores=Hours / selection=none;
+84         	score out=work.STUDENT_SCORES1 predicted residual;
+85         run;
+NOTE: The data set WORK.STUDENT_SCORES1 has 25 observations and 4 variables.
+NOTE: PROCEDURE GLMSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86
+87         proc print
+88         	data=work.STUDENT_SCORES1;
+89         run;
+
+NOTE: There were 25 observations read from the data set WORK.STUDENT_SCORES1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90
+91         /*prediction Model  */
+92         data work.student_scores2;
+93            set work.student_scores;
+94             keep x1 y;
+95            b0 =2.43 ; b1 = 9.78 ;
+96               x1 = 9.25;
+97               epsilon = 0 ;
+98               y = b0 + b1*x1 + epsilon;
+99               output;
+100        run;
+
+NOTE: There were 25 observations read from the data set WORK.STUDENT_SCORES.
+NOTE: The data set WORK.STUDENT_SCORES2 has 25 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101
+102        /* now let's Predict Value On the basis of simple linear regrassion   */
+103        title "Predicted score(Y) of Student on the Basis of Hours(X1)";
+104        proc print
+105        	data=work.student_scores2(obs=1);
+106        run;
+
+NOTE: There were 1 observations read from the data set WORK.STUDENT_SCORES2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+107        Title;
+108
+109

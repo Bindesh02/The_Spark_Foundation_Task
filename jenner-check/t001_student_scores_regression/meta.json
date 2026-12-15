@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_student_scores_regression",
+  "source_file": "TSF Task-1.sas",
+  "source_blob_sha": "db7e4d23bb3c73966df71bd1b17096931dfb2733",
+  "source_commit": "6111deec2d5fc71943b6ff2f0e84a79468a9cd3f",
+  "notes": "Hours/Scores regression walkthrough (SGPLOT, SGSCATTER, REG, GLMSELECT, prediction DATA step); the PROC HTTP download and PROC IMPORT are replaced by a 25-row inline datalines sample, the rest is unchanged."
+}

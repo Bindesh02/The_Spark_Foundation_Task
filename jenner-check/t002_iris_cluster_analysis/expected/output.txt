@@ -1,0 +1,156 @@
+                                                   The Jenner System              05:59 Tuesday, December 15, 2026     1
+
+                                                  The MEANS Procedure
+
+             Variable          N    N Miss            Mean          Median         Maximum         Minimum
+             ---------------------------------------------------------------------------------------------
+             SepalLengthCm    30         0       5.8433333       5.7500000       7.6000000       4.4000000
+             SepalWidthCm     30         0       3.0400000       3.0000000       3.9000000       2.3000000
+             PetalLengthCm    30         0       3.8633333       4.5000000       6.6000000       1.3000000
+             PetalWidthCm     30         0       1.2133333       1.4000000       2.5000000       0.1000000
+             ---------------------------------------------------------------------------------------------
+
+                                                   The Jenner System              05:59 Tuesday, December 15, 2026     2
+
+                                                 The CLUSTER Procedure
+                                               Centroid Cluster Analysis
+
+                                          Eigenvalues of the Covariance Matrix
+
+                                      Eigenvalue      Difference    Proportion    Cumulative
+
+                               1      4.88325892      4.62138544        0.9336        0.9336
+                               2      0.26187349      0.18461523        0.0501        0.9836
+                               3      0.07725825      0.06895927        0.0148        0.9984
+                               4      0.00829899                        0.0016        1.0000
+
+                              Root-Mean-Square Total-Sample Standard Deviation    1.143535
+                                                            
+                               Root-Mean-Square Distance Between Observations    3.234406
+
+                                                    Cluster History
+
+   NCL    --------Clusters Joined--------    FREQ    SPRSQ      RSQ      ERSQ         CCC    Norm Cent Dist  Tie
+
+    29    OB1               OB5             2    0.0001    0.9999      1.0000     -4.6202            0.0437     
+    28    OB2               OB10            2    0.0001    0.9998      0.9999     -1.3154            0.0536     
+    27    CL29              OB8             3    0.0002    0.9997      0.9997     -0.1374            0.0578     
+    26    OB15              OB19            2    0.0002    0.9995      0.9994      0.6507            0.0757    T
+    25    OB3               OB4             2    0.0002    0.9993      0.9991      1.6443            0.0757     
+    24    OB11              OB13            2    0.0002    0.9991      0.9986      2.3957            0.0818    T
+    23    OB12              OB17            2    0.0002    0.9988      0.9981      3.1906            0.0818     
+    22    CL25              OB7             3    0.0003    0.9985      0.9975      3.5259            0.0847     
+    21    CL28              CL22            5    0.0009    0.9976      0.9967      2.1609            0.1045     
+    20    CL21              OB9             6    0.0010    0.9966      0.9958      1.4459            0.1325     
+    19    CL23              CL26            4    0.0015    0.9951      0.9947      0.5559            0.1458     
+    18    OB24              OB25            2    0.0008    0.9943      0.9935      0.9232            0.1546     
+    17    CL27              CL20            9    0.0036    0.9907      0.9920     -1.0095            0.1606     
+    16    OB14              OB20            2    0.0009    0.9898      0.9904     -0.3533            0.1607     
+    15    OB26              OB28            2    0.0009    0.9889      0.9884      0.2865            0.1636     
+    14    CL24              CL19            6    0.0026    0.9863      0.9862      0.0192            0.1695     
+    13    CL18              OB29            3    0.0015    0.9848      0.9837      0.3969            0.1809     
+    12    OB23              CL15            3    0.0020    0.9828      0.9806      0.6682            0.2074     
+    11    CL16              OB16            3    0.0023    0.9805      0.9770      0.9326            0.2224     
+    10    CL11              OB27            4    0.0030    0.9776      0.9727      1.1139            0.2395     
+     9    OB21              CL13            4    0.0034    0.9742      0.9674      1.3349            0.2554     
+     8    CL12              OB30            4    0.0034    0.9707      0.9607      1.6891            0.2581     
+     7    CL17              OB6            10    0.0054    0.9654      0.9522      1.8666            0.2944     
+     6    CL9               CL8             8    0.0125    0.9529      0.9409      1.3368            0.3007     
+     5    CL14              OB22            7    0.0067    0.9462      0.9250      1.9889            0.3372     
+     4    CL10              OB18            5    0.0066    0.9396      0.9011      2.1594            0.3453     
+     3    CL5               CL6            15    0.0521    0.8875      0.8537      1.2302            0.4497     
+     2    CL3               CL4            20    0.1112    0.7763      0.7193      1.3043            0.6557     
+     1    CL7               CL2            30    0.7763    0.0000      0.0000      0.0000            1.2994     
+
+                                                   The Jenner System              05:59 Tuesday, December 15, 2026     3
+
+
+                                                 The CANDISC Procedure
+
+      Total Sample Size          30    DF Total              29
+      Variables                   2    DF Within Classes     27
+      Classes                     3    DF Between Classes     2
+
+      Number of Observations Read     30
+      Number of Observations Used     30
+
+
+Class Level Information
+
+                        Variable
+CLUSTER                 Name                 Frequency       Weight   Proportion
+1                       _1                          10      10.0000     0.333333
+2                       _2                          15      15.0000     0.500000
+3                       _3                           5       5.0000     0.166667
+
+                                     Multivariate Statistics and F Approximations                
+                                                    S=2 M=-0.5 N=12                              
+
+                      Statistic                     Value   F Value    Num DF    Den DF    Pr > F
+                      ----------------------  -----------  --------  --------  --------  --------
+                      Wilks' Lambda            0.06013559     40.01         4        52    <.0001
+                      Pillai's Trace           1.24733685     22.37         4        54    <.0001
+                      Hotelling-Lawley Trace  10.51610086     67.57         4     30.19    <.0001
+                      Roy's Greatest Root     10.00506090    135.07         2        27    <.0001
+
+                              NOTE: F Statistic for Roy's Greatest Root is an upper bound.
+                              NOTE: F Statistic for Wilks' Lambda is exact.
+
+                                                        Adjusted  Approximate      Squared
+                                          Canonical    Canonical     Standard    Canonical
+                                        Correlation  Correlation        Error  Correlation
+                              --------  -----------  -----------  -----------  -----------
+                              1            0.953485     0.951515     0.016874     0.909133
+                              2            0.581553            .     0.122892     0.338204
+
+                         Eigenvalues of Inv(E)*H                  Test of H0: The canonical correlations in the
+                           = CanRsq/(1-CanRsq)                      current row and all that follow are zero
+                                                              Likelihood  Approximate                              
+              Eigenvalue  Difference  Proportion  Cumulative       Ratio      F Value    Num DF    Den DF    Pr > F
+    --------  ----------  ----------  ----------  ----------  ----------  -----------  --------  --------  --------
+    1            10.0051      9.4940      0.9514      0.9514  0.06013559        40.01         4        52    <.0001
+    2             0.5110                  0.0486      1.0000  0.66179587        13.80         1        27    0.0009
+
+                                               Total Canonical Structure     
+
+                                           Variable           Can1       Can2
+                                           PetalWidthCm   0.965411   0.260734
+                                           SepalLengthCm  0.932519  -0.361120
+
+                                              Between Canonical Structure    
+
+                                           Variable           Can1       Can2
+                                           PetalWidthCm   0.986703   0.162535
+                                           SepalLengthCm  0.973221  -0.229869
+
+                                           Pooled Within Canonical Structure 
+
+                                           Variable           Can1       Can2
+                                           PetalWidthCm   0.808126   0.589010
+                                           SepalLengthCm  0.691350  -0.722520
+
+                                    Total-Sample Standardized Canonical Coefficients
+
+                                    Variable              Can1          Can2
+                                    PetalWidthCm   1.953344366   1.869075726
+                                    SepalLengthCm  1.410342850  -1.935000840
+
+                                Pooled Within-Class Standardized Canonical Coefficients
+
+                                Variable               Can1          Can2
+                                PetalWidthCm   0.7290088789  0.6975589267
+                                SepalLengthCm  0.5942996609  -.8153835384
+
+                                               Raw Canonical Coefficients       
+
+                                        Variable              Can1          Can2
+                                        PetalWidthCm   2.475614831   2.368815078
+                                        SepalLengthCm  1.462900450  -2.007110257
+
+                                           Class Means on Canonical Variables 
+
+                                          CLUSTER           Can1          Can2
+                                          --------  ------------  ------------
+                                          1         -3.897629508  -0.379364558
+                                          2          2.788099247  -0.250759105
+                                          3         -0.569038726   1.511006432

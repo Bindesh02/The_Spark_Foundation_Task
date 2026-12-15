@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-15T05:59:21.430644Z",
+  "_captured_run_id": "r_39423783a9244c1181261eb4763a600d",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.STUDENT_SCORES has 25 observations and 2 variables.",
+    "NOTE: PROCEDURE SQL used (Total process time):",
+    "NOTE: PROCEDURE PRINT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem."
+    ]
+  }
+}

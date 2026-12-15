@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_iris_cluster_analysis",
+  "source_file": "TSF Task-2.sas",
+  "source_blob_sha": "8a5fe5c708c13377a01deee0ae7e98dbdb2f4095",
+  "source_commit": "6111deec2d5fc71943b6ff2f0e84a79468a9cd3f",
+  "notes": "Iris centroid cluster analysis (MEANS, CLUSTER, TREE, CANDISC, SGPLOT); the local-path PROC IMPORT is replaced by a 30-row inline datalines sample of Iris.csv, the rest is unchanged."
+}
